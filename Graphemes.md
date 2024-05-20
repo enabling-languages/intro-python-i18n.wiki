@@ -1,0 +1,147 @@
+When working with tokenisation and break iterators, it is sometimes necessary to work at the character, syllable, line, or sentence levels. Character level tokenisation is an interesting case. By character, I mean a user perceivable unit of text, which the Unicode standard would refer to as a grapheme. The usual way I see developers handling character level tokenisation of English is via list comprehension or typecasting a string to a list:
+
+```py
+>>> t1 = "transformation"
+>>> [char for char in t1]
+['t', 'r', 'a', 'n', 's', 'f', 'o', 'r', 'm', 'a', 't', 'i', 'o', 'n']
+```
+
+This will give you discrete characters or codepoints. But this approach doesn't work as well for other languages. 
+Let's take a Dinka string as an example:
+
+```py
+>>> t2 = "dɛ̈tëicëkäŋ akɔ̈ɔ̈n"
+>>> [char for char in t2]
+['d', 'ɛ', '̈', 't', 'ë', 'i', 'c', 'ë', 'k', 'ä', 'ŋ', ' ', 'a', 'k', 'ɔ', '̈', 'ɔ', '̈', 'n']
+```
+
+There is a mixture of precomposed and decomposed character sequences.
+
+```py
+>>> import unicodedata as ud
+>>> ud.is_normalized('NFC', t2)
+True
+```
+
+The text is fully precomposed, using Unicode Normalization Form C, but many user-perceived characters do not exist as single codepoints. How do we work with ä vs ɛ̈? We can use Python packages such as [grapheme](https://github.com/alvinlindstam/grapheme) and [PyICU](https://gitlab.pyicu.org/main/pyicu), or we can also get the same results from a simple regular expression assertion. 
+
+Unicode documentation refers to legacy grapheme clusters, extended grapheme clusters, and tailored grapheme clusters. Generally, when graphemes are referred to, extended grapheme clusters are meant.
+
+## Regex
+
+I will use the [regex](https://github.com/mrabarnett/mrab-regex) module rather than _re_, since _regex_ has more 
+comprehensive Unicode support.
+
+```py
+import regex as re
+re.findall(r'\X',t2)
+# ['d', 'ɛ̈', 't', 'ë', 'i', 'c', 'ë', 'k', 'ä', 'ŋ', ' ', 'a', 'k', 'ɔ̈', 'ɔ̈', 'n']
+```
+
+As can be seen, each grapheme is treated as a single unit, so rather than splitting ɛ̈ into two codepoints or characters, it treats it as a single unit.
+
+For the Dinka string, grapheme segmentation will be consistent across implementations. If we look at a Devenagari example, differences can be observed between segmentation by different implementations
+
+```py
+t3 = "हिन्दी"
+re.findall(r'\X',t3)
+# ['हि', 'न्', 'दी']
+```
+
+This generates three grapheme clusters for the string.
+
+## Grapheme
+
+Alternatively we could use the [grapheme](https://github.com/alvinlindstam/grapheme) package, which provides a number of functions to manipulate strings using graphemes as the basic unit, rather than individual codepoints, as standard Python string operations do.
+
+__*N.B. The __grapheme__ package hasn't been updated since 2020, so it is better to avoid this package if you require recent versions of Unicode.*__
+
+```py
+import grapheme
+grapheme.UNICODE_VERSION
+# '13.0.0'
+list(grapheme.graphemes(t2))
+# ['d', 'ɛ̈', 't', 'ë', 'i', 'c', 'ë', 'k', 'ä', 'ŋ', ' ', 'a', 'k', 'ɔ̈', 'ɔ̈', 'n']
+```
+
+Likewise, *grapheme* package gives us three grapheme clusters:
+
+```py
+list(grapheme.graphemes(t3))
+['हि', 'न्', 'दी']
+```
+
+## PyICU
+
+Alternatively, we could use [PyICU](https://gitlab.pyicu.org/main/pyicu), with icu4c, for grapheme tokenisation.
+
+Using *pyicu* is more complex than using *regex* or *grapheme*, many of the functions available in *icu4c* are low level functions, and it is necessary to develop your own wrapper around it. The break iterator returns a set of breakpoints in the string. It is necessary to iterate through the breakpoints. The [PyICU cheat sheet](https://gist.github.com/dpk/8325992) has a useful function, `iterate_breaks()`, to iterate through each breakpoint in the string.
+
+We then need to create a break interator instance, and then pass the string and instance to `iterate_breaks()`. In this instance I will use the root locale for the break iterator.
+
+```py
+import icu
+def iterate_breaks(text, break_iterator):
+    break_iterator.setText(text)
+    lastpos = 0
+    while True:
+        next_boundary = break_iterator.nextBoundary()
+        if next_boundary == -1: return
+        yield text[lastpos:next_boundary]
+        lastpos = next_boundary
+bi = icu.BreakIterator.createCharacterInstance(icu.Locale.getRoot())
+list(iterate_breaks(t2, bi))
+# ['d', 'ɛ̈', 't', 'ë', 'i', 'c', 'ë', 'k', 'ä', 'ŋ', ' ', 'a', 'k', 'ɔ̈', 'ɔ̈', 'n']
+```
+
+Alternative code we use in our internal projects:
+
+```py
+import icu
+def generate_tokens(text, brkiter = None):
+    if not brkiter:
+        brkiter = icu.BreakIterator.createWordInstance(icu.Locale.getRoot())
+    brkiter.setText(text)
+    i = brkiter.first()
+    for j in brkiter:
+        yield text[i:j]
+        i = j
+
+def get_generated_tokens(text, bi = None):
+    return [*generate_tokens(text, brkiter=bi)]
+
+iter = icu.BreakIterator.createCharacterInstance(icu.Locale('und'))
+get_generated_tokens(t2, iter)
+# ['d', 'ɛ̈', 't', 'ë', 'i', 'c', 'ë', 'k', 'ä', 'ŋ', ' ', 'a', 'k', 'ɔ̈', 'ɔ̈', 'n']
+```
+
+If we look at the Devanagari string:
+
+```py
+get_generated_tokens(t3, iter)
+# ['हि', 'न्दी']
+```
+
+The *icu4c* break iterator generates two grapheme clusters. The key difference between the *icu4c* implementation and *graphame* and *regex* is that *pyicu* treats `094D ( ् ) DEVANAGARI SIGN VIRAMA` as extending the grapheme cluster, while for the other two packages the `U+094D` does nor extend the grapheme cluster boundaries. The *icu4c* behaviour matches user expectations.
+
+## pyuegc
+
+The final approach is [pyuegc](https://pypi.org/project/pyuegc/).
+
+```
+from pyuegc import EGC, UCD_VERSION
+UCD_VERSION
+# '15.1.0'
+```
+
+The lastest *pyuegc* package uses the current Unicode version.
+
+```py
+EGC(t2)
+# ['d', 'ɛ̈', 't', 'ë', 'i', 'c', 'ë', 'k', 'ä', 'ŋ', ' ', 'a', 'k', 'ɔ̈', 'ɔ̈', 'n']
+
+EGC(t3)
+['हि', 'न्दी']
+```
+
+*pyegc* splits the string into two grapheme clusters, giving the same result as *pyicu*.
