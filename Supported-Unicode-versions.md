@@ -1,3 +1,23 @@
+## Python
+
+|Python version |Unicode |
+|-------------- |------- |
+|3.12  |15.0  |
+|3.11  |14.0  |
+|3.10  |13.0  |
+|3.9   |13.0  |
+|3.8   |12.1  |
+|3.7   |11.0  |
+|3.6   |9.0   |
+|3.5   |8.0   |
+
+Drop-in alternatives to [unicodedata](https://docs.python.org/3.11/library/unicodedata.html):
+
+1. [unicodedataplus](https://pypi.org/project/unicodedataplus/) &ndash; 15.1
+2. [unicodedata2](https://pypi.org/project/unicodedata2/) &ndash; 15.1
+
+## PyICU / ICU4C
+
 |ICU4C Release |CLDR |Unicode |
 |------- |---- |-------- |
 |ICU 75 |45 |15.1 |
