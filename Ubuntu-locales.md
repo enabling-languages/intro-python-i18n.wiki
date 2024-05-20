@@ -40,6 +40,12 @@ sudo wget https://raw.githubusercontent.com/enabling-languages/python-i18n/main/
 sudo localedef -i ckb_IQ@academy -c -f UTF-8 ckb_IQ@academy
 ```
 
+## Start python with an alternative locale
+
+```bash
+LANG=ja_JP.UTF-8 python
+```
+
 ## Resources
 
 * [AddingNewLanguage](https://wiki.ubuntu.com/Translations/KnowledgeBase/AddingNewLanguage)
