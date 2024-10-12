@@ -20,6 +20,7 @@ Drop-in alternatives to [unicodedata](https://docs.python.org/3.11/library/unico
 
 |ICU4C Release |CLDR |Unicode |
 |------- |---- |-------- |
+|ICU 76 |46 |16.0 |
 |ICU 75 |45 |15.1 |
 |ICU 74 |44 |15.1 |
 |ICU 73 |43 |15 |
