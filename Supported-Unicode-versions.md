@@ -12,11 +12,6 @@
 |3.6   |9.0   |
 |3.5   |8.0   |
 
-Drop-in alternatives to [unicodedata](https://docs.python.org/3.11/library/unicodedata.html):
-
-1. [unicodedataplus](https://pypi.org/project/unicodedataplus/) &ndash; 15.1
-2. [unicodedata2](https://pypi.org/project/unicodedata2/) &ndash; 15.1
-
 ## PyICU / ICU4C
 
 |ICU4C Release |CLDR |Unicode |
@@ -51,3 +46,15 @@ Drop-in alternatives to [unicodedata](https://docs.python.org/3.11/library/unico
 |ICU 49 |21.0.1 |6.1 |
 
 See [icu.unicode.org/download/](https://icu.unicode.org/download/)
+
+## Unicode 16.0 support
+
+Packages that provide Unicode 16.0 support:
+
+- [demicode](https://pypi.org/project/demicode/)
+- [pyuegc](https://pypi.org/project/pyuegc/)
+- [pyunormalize](https://pypi.org/project/pyunormalize/)
+- [regex](https://pypi.org/project/regex/)
+- [unicode-charnames](https://pypi.org/project/unicode-charnames/)
+- [unicodedataplus](https://pypi.org/project/unicodedataplus/)
+- [uwcwidth](https://pypi.org/project/uwcwidth/)
