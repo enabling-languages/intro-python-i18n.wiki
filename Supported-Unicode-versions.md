@@ -58,4 +58,5 @@ Packages that provide Unicode 16.0 support:
 - [ugrapheme](https://pypi.org/project/ugrapheme/)
 - [unicode-charnames](https://pypi.org/project/unicode-charnames/)
 - [unicodedataplus](https://pypi.org/project/unicodedataplus/)
+- [uniseg](https://pypi.org/project/uniseg/)
 - [uwcwidth](https://pypi.org/project/uwcwidth/)
