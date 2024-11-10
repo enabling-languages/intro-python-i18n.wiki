@@ -152,21 +152,21 @@ EGC(t3)
 
 The [ugrapheme](https://pypi.org/project/ugrapheme/) package also uses the latest version of Unicode. _ugrapheme_ instance creates an iterable object, and provides a number of methods that provide equivalent behaviour to corresponding string methods. _ugrapheme_ does much more than just return a list of graphemes.
 
-It is possible to typecast a `grapheme` object to a list of graphemes:
+## ugrapheme
+
+The final solution is [ugrapheme](https://pypi.org/project/ugrapheme/), which also uses the latest version of Unicode. Unlike the other solutions, _ugrapheme_ creates a class instance providing a range of methods for working with and manipulating strings on a grapheme level rather than a character or codepoint level. To mimic the other solutions, you can cast the object to a list:
 
 ```py
 from ugrapheme import graphemes
-g2 = graphemes(t2)
-g2
-# graphemes('dɛ̈tëicëkäŋ akɔ̈ɔ̈n')
-list(g2)
-# ['d', 'ɛ̈', 't', 'ë', 'i', 'c', 'ë', 'k', 'ä', 'ŋ', ' ', 'a', 'k', 'ɔ̈', 'ɔ̈', 'n']
-
-g3 = graphemes(t3)
-g3
-# graphemes('हिन्दी')
-list(g3)
+grs = graphemes(t3)
+[*grs]    # list(grs)
 # ['हि', 'न्दी']
 ```
 
+or, alternatively  use the `grapheme_split()` function:
 
+```py
+from ugrapheme import grapheme_split
+grapheme_split(t3)
+# ['हि', 'न्दी']
+```
