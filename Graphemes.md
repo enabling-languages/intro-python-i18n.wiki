@@ -71,7 +71,9 @@ list(grapheme.graphemes(t3))
 ['हि', 'न्', 'दी']
 ```
 
-## PyICU
+## PyICU: 
+
+### Using a break iterator
 
 Alternatively, we could use [PyICU](https://gitlab.pyicu.org/main/pyicu), with icu4c, for grapheme tokenisation.
 
@@ -126,12 +128,12 @@ The *icu4c* break iterator generates two grapheme clusters. The key difference b
 
 ## pyuegc
 
-The final approach is [pyuegc](https://pypi.org/project/pyuegc/).
+Then there is [pyuegc](https://pypi.org/project/pyuegc/).
 
 ```
 from pyuegc import EGC, UCD_VERSION
 UCD_VERSION
-# '15.1.0'
+# '16.0.0'
 ```
 
 The lastest *pyuegc* package uses the current Unicode version.
@@ -145,3 +147,26 @@ EGC(t3)
 ```
 
 *pyegc* splits the string into two grapheme clusters, giving the same result as *pyicu*.
+
+## ugrapheme
+
+The [ugrapheme](https://pypi.org/project/ugrapheme/) package also uses the latest version of Unicode. _ugrapheme_ instance creates an iterable object, and provides a number of methods that provide equivalent behaviour to corresponding string methods. _ugrapheme_ does much more than just return a list of graphemes.
+
+It is possible to typecast a `grapheme` object to a list of graphemes:
+
+```py
+from ugrapheme import graphemes
+g2 = graphemes(t2)
+g2
+# graphemes('dɛ̈tëicëkäŋ akɔ̈ɔ̈n')
+list(g2)
+# ['d', 'ɛ̈', 't', 'ë', 'i', 'c', 'ë', 'k', 'ä', 'ŋ', ' ', 'a', 'k', 'ɔ̈', 'ɔ̈', 'n']
+
+g3 = graphemes(t3)
+g3
+# graphemes('हिन्दी')
+list(g3)
+# ['हि', 'न्दी']
+```
+
+
