@@ -150,10 +150,6 @@ EGC(t3)
 
 ## ugrapheme
 
-The [ugrapheme](https://pypi.org/project/ugrapheme/) package also uses the latest version of Unicode. _ugrapheme_ instance creates an iterable object, and provides a number of methods that provide equivalent behaviour to corresponding string methods. _ugrapheme_ does much more than just return a list of graphemes.
-
-## ugrapheme
-
 The final solution is [ugrapheme](https://pypi.org/project/ugrapheme/), which also uses the latest version of Unicode. Unlike the other solutions, _ugrapheme_ creates a class instance providing a range of methods for working with and manipulating strings on a grapheme level rather than a character or codepoint level. To mimic the other solutions, you can cast the object to a list:
 
 ```py
