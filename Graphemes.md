@@ -126,6 +126,23 @@ get_generated_tokens(t3, iter)
 
 The *icu4c* break iterator generates two grapheme clusters. The key difference between the *icu4c* implementation and *graphame* and *regex* is that *pyicu* treats `094D ( ् ) DEVANAGARI SIGN VIRAMA` as extending the grapheme cluster, while for the other two packages the `U+094D` does nor extend the grapheme cluster boundaries. The *icu4c* behaviour matches user expectations.
 
+### ICU regular expressions
+
+Alternatively, it is possible to use `icu.RegexMatcher` to split a string into graphemes:
+
+```py
+def find_all(pattern, text, flag=0):
+    results = []
+    matcher = icu.RegexMatcher(pattern, text, flag)
+    while matcher.find():
+        results.append(matcher.group())
+    return results
+find_all(r'\X', t3)
+# ['हि', 'न्दी']
+```
+
+Unlike the `regex`, `icu.RegexMatcher` returns two graphemes.
+
 ## pyuegc
 
 Then there is [pyuegc](https://pypi.org/project/pyuegc/).
