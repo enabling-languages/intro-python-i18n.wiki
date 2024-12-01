@@ -82,11 +82,13 @@ for linker in linkers:
 # 0D4D	്	MALAYALAM SIGN VIRAMA	Malayalam
 ```
 
+The key difference is that UAX #29 for Unicode 15.1 onwards treats `094D ( ् ) DEVANAGARI SIGN VIRAMA` as extending the grapheme cluster, while before Unicode 15.1, `U+094D` did not extend the grapheme cluster. 
+
 ## Grapheme
 
 Alternatively we could use the [grapheme](https://github.com/alvinlindstam/grapheme) package, which provides a number of functions to manipulate strings using graphemes as the basic unit, rather than individual codepoints, as standard Python string operations do.
 
-__*N.B. The __grapheme__ package hasn't been updated since 2020.*__
+__*N.B. The __grapheme__ package hasn't been updated since 2020, and is based on an older version of UAX #29.*__
 
 ```py
 import grapheme
@@ -156,7 +158,7 @@ get_generated_tokens(t3, iter)
 # ['हि', 'न्दी']
 ```
 
-The *icu4c* break iterator generates two grapheme clusters. The key difference between the *icu4c* implementation and *graphame* and older *regex* versions is that *pyicu* treats `094D ( ् ) DEVANAGARI SIGN VIRAMA` as extending the grapheme cluster, while for *grapheme* and older versions of the *regex* module `U+094D` does not extend the grapheme cluster. 
+The *icu4c* break iterator generates two grapheme clusters. 
 
 ### ICU regular expressions
 
