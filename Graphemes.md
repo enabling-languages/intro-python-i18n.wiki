@@ -23,7 +23,9 @@ There is a mixture of precomposed and decomposed character sequences.
 True
 ```
 
-The text is fully precomposed, using Unicode Normalization Form C, but many user-perceived characters do not exist as single codepoints. How do we work with ä vs ɛ̈? We can use Python packages such as [grapheme](https://github.com/alvinlindstam/grapheme) and [PyICU](https://gitlab.pyicu.org/main/pyicu), or we can also get the same results from a simple regular expression assertion. 
+The text is fully precomposed, using Unicode Normalization Form C, but many character sequences that should be treated as a single unit do not exist as single codepoints. How do we work with ä vs ɛ̈? Unicode defines grapheme cluster boundaries in the annex on [Unicode Text segmentation](https://unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries) (UAX #29).
+
+We can use Python packages such as [grapheme](https://github.com/alvinlindstam/grapheme) and [PyICU](https://gitlab.pyicu.org/main/pyicu), or we can also get the same results from a simple regular expression assertion. 
 
 Unicode documentation refers to legacy grapheme clusters, extended grapheme clusters, and tailored grapheme clusters. Generally, when graphemes are referred to, extended grapheme clusters are meant.
 
@@ -40,7 +42,9 @@ re.findall(r'\X',t2)
 
 As can be seen, each grapheme is treated as a single unit, so rather than splitting ɛ̈ into two codepoints or characters, it treats it as a single unit.
 
-For the Dinka string, grapheme segmentation will be consistent across implementations. If we look at a Devenagari example, differences can be observed between segmentation by different implementations
+For the Dinka string, grapheme segmentation will be consistent across implementations. 
+
+If we look at a Devanagari example, differences can be observed between segmentation by different implementations. On older versions of regex:
 
 ```py
 t3 = "हिन्दी"
@@ -50,11 +54,39 @@ re.findall(r'\X',t3)
 
 This generates three grapheme clusters for the string.
 
+While on the latest versions:
+
+```py
+t3 = "हिन्दी"
+re.findall(r'\X',t3)
+# ['हि', 'न्दी']
+```
+
+We will get two grapheme clusters.
+
+Why the difference? The update to UAX #29 for Unicode 15.1 introduced a new rule to grapheme cluster boundary identification. [GB9c](https://www.unicode.org/reports/tr29/tr29-43.html#GB9c)](https://www.unicode.org/reports/tr29/tr29-43.html#GB9c) _`Do not break within certain combinations with Indic_Conjunct_Break (InCB)=Linker`_. For Devanagari, prior to Unicode 15.1 grapheme boundaries occurred within conjunct consonants. With the update to Unicode 15.1 the conjunct consonants form a single grapheme. 
+
+The following overview of other grapheme solutions will use the latest version of the modules. For the Devanagari example modules using a pre-Unicode 15.1 implementation will give three graphemes and newer solutions will give two.
+
+```py
+import icu
+import unicodedataplus as ud
+linkers = icu.UnicodeSet(r'\p{InCB=Linker}')
+for linker in linkers:
+    print(f'{ord(linker):04X}\t{linker}\t{ud.name(linker)}\t{ud.block(linker)}')
+# 094D	्	DEVANAGARI SIGN VIRAMA	Devanagari
+# 09CD	্	BENGALI SIGN VIRAMA	Bengali
+# 0ACD	્	GUJARATI SIGN VIRAMA	Gujarati
+# 0B4D	୍	ORIYA SIGN VIRAMA	Oriya
+# 0C4D	్	TELUGU SIGN VIRAMA	Telugu
+# 0D4D	്	MALAYALAM SIGN VIRAMA	Malayalam
+```
+
 ## Grapheme
 
 Alternatively we could use the [grapheme](https://github.com/alvinlindstam/grapheme) package, which provides a number of functions to manipulate strings using graphemes as the basic unit, rather than individual codepoints, as standard Python string operations do.
 
-__*N.B. The __grapheme__ package hasn't been updated since 2020, so it is better to avoid this package if you require recent versions of Unicode.*__
+__*N.B. The __grapheme__ package hasn't been updated since 2020.*__
 
 ```py
 import grapheme
@@ -79,7 +111,7 @@ Alternatively, we could use [PyICU](https://gitlab.pyicu.org/main/pyicu), with i
 
 Using *pyicu* is more complex than using *regex* or *grapheme*, many of the functions available in *icu4c* are low level functions, and it is necessary to develop your own wrapper around it. The break iterator returns a set of breakpoints in the string. It is necessary to iterate through the breakpoints. The [PyICU cheat sheet](https://gist.github.com/dpk/8325992) has a useful function, `iterate_breaks()`, to iterate through each breakpoint in the string.
 
-We then need to create a break interator instance, and then pass the string and instance to `iterate_breaks()`. In this instance I will use the root locale for the break iterator.
+We then need to create a break iterator instance, and then pass the string and instance to `iterate_breaks()`. In this instance, I will use the root locale for the break iterator.
 
 ```py
 import icu
@@ -124,7 +156,7 @@ get_generated_tokens(t3, iter)
 # ['हि', 'न्दी']
 ```
 
-The *icu4c* break iterator generates two grapheme clusters. The key difference between the *icu4c* implementation and *graphame* and *regex* is that *pyicu* treats `094D ( ् ) DEVANAGARI SIGN VIRAMA` as extending the grapheme cluster, while for the other two packages the `U+094D` does nor extend the grapheme cluster boundaries. The *icu4c* behaviour matches user expectations.
+The *icu4c* break iterator generates two grapheme clusters. The key difference between the *icu4c* implementation and *graphame* and older *regex* versions is that *pyicu* treats `094D ( ् ) DEVANAGARI SIGN VIRAMA` as extending the grapheme cluster, while for *grapheme* and older versions of the *regex* module `U+094D` does not extend the grapheme cluster. 
 
 ### ICU regular expressions
 
@@ -141,7 +173,7 @@ find_all(r'\X', t3)
 # ['हि', 'न्दी']
 ```
 
-Unlike the `regex`, `icu.RegexMatcher` returns two graphemes.
+`icu.RegexMatcher` returns two graphemes.
 
 ## pyuegc
 
@@ -163,7 +195,7 @@ EGC(t3)
 ['हि', 'न्दी']
 ```
 
-*pyegc* splits the string into two grapheme clusters, giving the same result as *pyicu*.
+*pyegc* splits the string into two grapheme clusters.
 
 ## ugrapheme
 
