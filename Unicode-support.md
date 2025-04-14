@@ -52,11 +52,25 @@ See [icu.unicode.org/download/](https://icu.unicode.org/download/)
 Packages that provide Unicode 16.0 support:
 
 - [demicode](https://pypi.org/project/demicode/)
+- [graphemeu](https://pypi.org/project/graphemeu/)
 - [pyuegc](https://pypi.org/project/pyuegc/)
 - [pyunormalize](https://pypi.org/project/pyunormalize/)
 - [regex](https://pypi.org/project/regex/)
 - [ugrapheme](https://pypi.org/project/ugrapheme/)
+- [unicode-age](https://pypi.org/project/unicode-age/)
 - [unicode-charnames](https://pypi.org/project/unicode-charnames/)
+- [unicodedata2](https://pypi.org/project/unicodedata2/)
 - [unicodedataplus](https://pypi.org/project/unicodedataplus/)
+- [unicode-rbnf](https://pypi.org/project/unicode-rbnf/)
+- [unicode-segmentation-py](https://pypi.org/project/unicode-segmentation-py/)
+- [unidata-blocks](https://pypi.org/project/unidata-blocks/)
 - [uniseg](https://pypi.org/project/uniseg/)
 - [uwcwidth](https://pypi.org/project/uwcwidth/)
+
+## Other packages:
+
+- [charex](https://pypi.org/project/charex/)
+- [ftfy](https://pypi.org/project/ftfy/)
+- [plsfix](https://pypi.org/project/plsfix/)
+- [unicode-charset](https://pypi.org/project/unicode-charset/)
+- 
