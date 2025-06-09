@@ -201,7 +201,7 @@ EGC(t3)
 
 ## ugrapheme
 
-The final solution is [ugrapheme](https://pypi.org/project/ugrapheme/), which also uses the latest version of Unicode. Unlike the other solutions, _ugrapheme_ creates a class instance providing a range of methods for working with and manipulating strings on a grapheme level rather than a character or codepoint level. To mimic the other solutions, you can cast the object to a list:
+Another solution is [ugrapheme](https://pypi.org/project/ugrapheme/), which also uses the latest version of Unicode. Unlike the other solutions, _ugrapheme_ creates a class instance providing a range of methods for working with and manipulating strings on a grapheme level rather than a character or codepoint level. To mimic the other solutions, you can cast the object to a list:
 
 ```py
 from ugrapheme import graphemes
@@ -217,3 +217,14 @@ from ugrapheme import grapheme_split
 grapheme_split(t3)
 # ['हि', 'न्दी']
 ```
+
+## ugrapheme
+
+This package is a fork of the [grapheme](#grapheme) package and current versions support Unicode 16.0.
+
+```py
+from grapheme import graphemes
+list(graphemes(t3))
+# ['हि', 'न्दी']
+```
+
