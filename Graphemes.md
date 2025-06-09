@@ -218,7 +218,7 @@ grapheme_split(t3)
 # ['हि', 'न्दी']
 ```
 
-## ugrapheme
+## graphemeu
 
 This package is a fork of the [grapheme](#grapheme) package and current versions support Unicode 16.0.
 
