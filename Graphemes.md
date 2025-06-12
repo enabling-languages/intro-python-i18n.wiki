@@ -228,3 +228,12 @@ list(graphemes(t3))
 # ['हि', 'न्दी']
 ```
 
+## uniseg
+
+Using the latest version of uniseg:
+
+```py
+from uniseg.graphemecluster import grapheme_clusters
+list(grapheme_clusters(t3))
+['हि', 'न्दी']
+```
