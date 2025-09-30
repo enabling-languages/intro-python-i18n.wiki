@@ -50,14 +50,21 @@
 
 See [icu.unicode.org/download/](https://icu.unicode.org/download/)
 
+## Unicode 17.0 support
+
+Packages that provide Unicode 17.0 support:
+
+- [graphemeu](https://pypi.org/project/graphemeu/)
+- [pyunormalize](https://pypi.org/project/pyunormalize/)
+- [unimoji](https://pypi.org/project/unimoji/)
+
+
 ## Unicode 16.0 support
 
 Packages that provide Unicode 16.0 support:
 
 - [demicode](https://pypi.org/project/demicode/)
-- [graphemeu](https://pypi.org/project/graphemeu/)
 - [pyuegc](https://pypi.org/project/pyuegc/)
-- [pyunormalize](https://pypi.org/project/pyunormalize/)
 - [regex](https://pypi.org/project/regex/)
 - [ugrapheme](https://pypi.org/project/ugrapheme/)
 - [unicode-age](https://pypi.org/project/unicode-age/)
@@ -70,10 +77,11 @@ Packages that provide Unicode 16.0 support:
 - [uniseg](https://pypi.org/project/uniseg/)
 - [uwcwidth](https://pypi.org/project/uwcwidth/)
 
+
 ## Other packages:
 
 - [charex](https://pypi.org/project/charex/)
 - [ftfy](https://pypi.org/project/ftfy/)
 - [plsfix](https://pypi.org/project/plsfix/)
 - [unicode-charset](https://pypi.org/project/unicode-charset/)
-- 
+- [words-segmentation](https://pypi.org/project/words-segmentation/)
