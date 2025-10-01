@@ -59,6 +59,7 @@ Packages that provide Unicode 17.0 support:
 - [graphemeu](https://pypi.org/project/graphemeu/)
 - [pyunormalize](https://pypi.org/project/pyunormalize/)
 - [unimoji](https://pypi.org/project/unimoji/)
+- [what2-grapheme](https://pypi.org/project/what2-grapheme/)
 
 
 ## Unicode 16.0 support
@@ -76,8 +77,10 @@ Packages that provide Unicode 16.0 support:
 - [unicode-rbnf](https://pypi.org/project/unicode-rbnf/)
 - [unicode-segmentation-py](https://pypi.org/project/unicode-segmentation-py/)
 - [unidata-blocks](https://pypi.org/project/unidata-blocks/)
+- [unisegp](https://pypi.org/project/unisegp/)
 - [uniseg](https://pypi.org/project/uniseg/)
 - [uwcwidth](https://pypi.org/project/uwcwidth/)
+
 
 
 ## Other packages:
