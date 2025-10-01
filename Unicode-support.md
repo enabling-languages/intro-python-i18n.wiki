@@ -2,6 +2,7 @@
 
 |Python version |Unicode |
 |-------------- |------- |
+|3.14  |  |
 |3.13  |15.1  |
 |3.12  |15.0  |
 |3.11  |14.0  |
@@ -19,6 +20,7 @@
 
 |ICU4C Release |CLDR |Unicode |
 |------- |---- |-------- |
+|ICU 77 |47 |16.0 |
 |ICU 76 |46 |16.0 |
 |ICU 75 |45 |15.1 |
 |ICU 74 |44 |15.1 |
@@ -84,4 +86,5 @@ Packages that provide Unicode 16.0 support:
 - [ftfy](https://pypi.org/project/ftfy/)
 - [plsfix](https://pypi.org/project/plsfix/)
 - [unicode-charset](https://pypi.org/project/unicode-charset/)
+- [wcwidth](https://pypi.org/project/wcwidth/)
 - [words-segmentation](https://pypi.org/project/words-segmentation/)
