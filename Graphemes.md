@@ -64,7 +64,7 @@ re.findall(r'\X',t3)
 
 We will get two grapheme clusters.
 
-Why the difference? The update to UAX #29 for Unicode 15.1 introduced a new rule to grapheme cluster boundary identification. [GB9c](https://www.unicode.org/reports/tr29/tr29-43.html#GB9c)](https://www.unicode.org/reports/tr29/tr29-43.html#GB9c) _`Do not break within certain combinations with Indic_Conjunct_Break (InCB)=Linker`_. For Devanagari, prior to Unicode 15.1 grapheme boundaries occurred within conjunct consonants. With the update to Unicode 15.1 the conjunct consonants form a single grapheme. 
+Why the difference? The update to UAX #29 for Unicode 15.1 introduced a new rule to grapheme cluster boundary identification. [GB9c](https://www.unicode.org/reports/tr29/tr29-43.html#GB9c) _`Do not break within certain combinations with Indic_Conjunct_Break (InCB)=Linker`_. For Devanagari, prior to Unicode 15.1 grapheme boundaries occurred within conjunct consonants. With the update to Unicode 15.1 the conjunct consonants form a single grapheme. 
 
 The following overview of other grapheme solutions will use the latest version of the modules. For the Devanagari example modules using a pre-Unicode 15.1 implementation will give three graphemes and newer solutions will give two.
 
