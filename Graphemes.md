@@ -118,12 +118,13 @@ We then need to create a break iterator instance, and then pass the string and i
 ```py
 import icu
 def iterate_breaks(text, break_iterator):
+    text = icu.UnicodeString(text)
     break_iterator.setText(text)
     lastpos = 0
     while True:
         next_boundary = break_iterator.nextBoundary()
         if next_boundary == -1: return
-        yield text[lastpos:next_boundary]
+        yield str(text[lastpos:next_boundary])
         lastpos = next_boundary
 bi = icu.BreakIterator.createCharacterInstance(icu.Locale.getRoot())
 list(iterate_breaks(t2, bi))
@@ -135,12 +136,13 @@ Alternative code we use in our internal projects:
 ```py
 import icu
 def generate_tokens(text, brkiter = None):
-    if not brkiter:
+    if brkiter is None:
         brkiter = icu.BreakIterator.createWordInstance(icu.Locale.getRoot())
+    text = icu.UnicodeString(text)
     brkiter.setText(text)
     i = brkiter.first()
     for j in brkiter:
-        yield text[i:j]
+        yield str(text[i:j])
         i = j
 
 def get_generated_tokens(text, bi = None):
