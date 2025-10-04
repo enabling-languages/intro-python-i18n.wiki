@@ -15,6 +15,12 @@
 |3.4   |6.3   |
 |3.3   |6.1   |
 
+The version of Unicode used by version of Python being used, can be found using the `unicodedata` module:
+
+```py
+import unicodedata
+print(unicodedata.unidata_version)
+```
 
 ## PyICU / ICU4C
 
@@ -52,7 +58,19 @@
 
 See [icu.unicode.org/download/](https://icu.unicode.org/download/)
 
-## Unicode 17.0 support
+The version of Unicode used by the installed version of _icu4c_:
+
+```py
+import icu
+print(icu.ICU_VERSION)
+print(icu.UNICODE_VERSION)
+```
+
+## Unicode support 
+
+A range of modules extend Python's Unicode support, below we list latest versions of modules by the Unicode version they support.
+
+### Unicode 17.0 support
 
 Packages that provide Unicode 17.0 support:
 
@@ -62,7 +80,7 @@ Packages that provide Unicode 17.0 support:
 - [what2-grapheme](https://pypi.org/project/what2-grapheme/)
 
 
-## Unicode 16.0 support
+### Unicode 16.0 support
 
 Packages that provide Unicode 16.0 support:
 
@@ -81,7 +99,9 @@ Packages that provide Unicode 16.0 support:
 - [uniseg](https://pypi.org/project/uniseg/)
 - [uwcwidth](https://pypi.org/project/uwcwidth/)
 
+### Unicode 13.0 support
 
+- [grapheme](https://pypi.org/project/grapheme/)
 
 ## Other packages:
 
