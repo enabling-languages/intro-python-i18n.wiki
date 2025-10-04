@@ -1,3 +1,8 @@
+> [!IMPORTANT]
+> Different solutions detailed below are based on differing versions of Unicode. 
+> [Unicode support](https://github.com/enabling-languages/intro-python-i18n/wiki/Unicode-support) details
+> of some modules are tracked in this wiki.
+
 When working with tokenisation and break iterators, it is sometimes necessary to work at the character, syllable, line, or sentence levels. Character level tokenisation is an interesting case. By character, I mean a user perceivable unit of text, which the Unicode standard would refer to as a grapheme. The usual way I see developers handling character level tokenisation of English is via list comprehension or typecasting a string to a list:
 
 ```py
