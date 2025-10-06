@@ -184,6 +184,16 @@ find_all(r'\X', t3)
 
 `icu.RegexMatcher` returns two graphemes.
 
+## graphemeu
+
+This package is a fork of the [grapheme](#grapheme) package and current versions support Unicode 16.0.
+
+```py
+from grapheme import graphemes
+list(graphemes(t3))
+# ['हि', 'न्दी']
+```
+
 ## pyuegc
 
 Then there is [pyuegc](https://pypi.org/project/pyuegc/).
@@ -225,13 +235,24 @@ grapheme_split(t3)
 # ['हि', 'न्दी']
 ```
 
-## graphemeu
+## unicode_segmentation_py
 
-This package is a fork of the [grapheme](#grapheme) package and current versions support Unicode 16.0.
+The package [unicode_segmentation_py](https://pypi.org/project/unicode-segmentation-py/) is another segmentation tool, which can segment graphemes, words, or sentences.
+
+To identify the version of Unicode supported:
 
 ```py
-from grapheme import graphemes
-list(graphemes(t3))
+import unicode_segmentation_py as useg
+print(useg.UNICODE_VERSION)
+```
+
+For grapheme segmentation:
+
+```py
+useg.to_graphemes(t2)
+# ['d', 'ɛ̈', 't', 'ë', 'i', 'c', 'ë', 'k', 'ä', 'ŋ', ' ', 'a', 'k', 'ɔ̈', 'ɔ̈', 'n']
+
+useg.to_graphemes(t3)
 # ['हि', 'न्दी']
 ```
 
@@ -268,24 +289,6 @@ list(grapheme_clusters(t3))
 # ['हि', 'न्दी']
 ```
 
+## what2-grapheme
 
-## unicode_segmentation_py
-
-The package [unicode_segmentation_py](https://pypi.org/project/unicode-segmentation-py/) is another segmentation tool, which can segment graphemes, words, or sentences.
-
-To identify the version of Unicode supported:
-
-```py
-import unicode_segmentation_py as useg
-print(useg.UNICODE_VERSION)
-```
-
-For grapheme segmentation:
-
-```py
-useg.to_graphemes(t2)
-# ['d', 'ɛ̈', 't', 'ë', 'i', 'c', 'ë', 'k', 'ä', 'ŋ', ' ', 'a', 'k', 'ɔ̈', 'ɔ̈', 'n']
-
-useg.to_graphemes(t3)
-# ['हि', 'न्दी']
-```
+The package [what2-grapheme](https://pypi.org/project/what2-grapheme/):
