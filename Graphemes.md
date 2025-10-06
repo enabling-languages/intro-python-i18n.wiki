@@ -237,12 +237,18 @@ list(graphemes(t3))
 
 ## uniseg
 
-Using the latest version of uniseg:
+The [uniseg](https://pypi.org/project/uniseg/) package provides a segmentation solution that handles codepoint, grapheme, word, sentence and line segmentation:
 
 ```py
 from uniseg.graphemecluster import grapheme_clusters
 list(grapheme_clusters(t3))
 ['हि', 'न्दी']
+```
+
+The version if Unicode supported can be identified by:
+
+```py
+print(uniseg.unidata_version)
 ```
 
 ## unicode_segmentation_py
