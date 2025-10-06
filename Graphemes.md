@@ -251,6 +251,24 @@ The version if Unicode supported can be identified by:
 print(uniseg.unidata_version)
 ```
 
+## unisegp
+
+The package [unisegp](https://pypi.org/project/unisegp/) is a fork of _uniseg_, and provides a segmentation solution that handles codepoint, grapheme, word, sentence and line segmentation:
+
+```py
+from uniseg import unidata_version
+unidata_version
+# 16.0
+
+from uniseg.graphemecluster import grapheme_clusters
+list(grapheme_clusters(t2))
+# ['d', 'ɛ̈', 't', 'ë', 'i', 'c', 'ë', 'k', 'ä', 'ŋ', ' ', 'a', 'k', 'ɔ̈', 'ɔ̈', 'n']
+
+list(grapheme_clusters(t3))
+# ['हि', 'न्दी']
+```
+
+
 ## unicode_segmentation_py
 
 The package [unicode_segmentation_py](https://pypi.org/project/unicode-segmentation-py/) is another segmentation tool, which can segment graphemes, words, or sentences.
