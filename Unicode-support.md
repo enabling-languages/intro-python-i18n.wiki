@@ -76,6 +76,7 @@ Packages that provide Unicode 17.0 support:
 
 - [graphemeu](https://pypi.org/project/graphemeu/)
 - [pyunormalize](https://pypi.org/project/pyunormalize/)
+- [regex](https://pypi.org/project/regex/)
 - [unimoji](https://pypi.org/project/unimoji/)
 - [what2-grapheme](https://pypi.org/project/what2-grapheme/)
 
@@ -86,7 +87,6 @@ Packages that provide Unicode 16.0 support:
 
 - [demicode](https://pypi.org/project/demicode/)
 - [pyuegc](https://pypi.org/project/pyuegc/)
-- [regex](https://pypi.org/project/regex/)
 - [ugrapheme](https://pypi.org/project/ugrapheme/)
 - [unicode-age](https://pypi.org/project/unicode-age/)
 - [unicode-charnames](https://pypi.org/project/unicode-charnames/)
